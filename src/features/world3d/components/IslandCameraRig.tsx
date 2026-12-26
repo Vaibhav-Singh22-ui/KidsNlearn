@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ComponentRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { PerspectiveCamera, TOUCH, Vector3 } from "three";
+import { Fog, PerspectiveCamera, TOUCH, Vector3 } from "three";
 import {
   computeIslandCameraFraming,
   type CameraFramingResult,
@@ -22,6 +22,12 @@ function applyControlsLimits(
   controls.maxDistance = framing.maxDistance;
   controls.minPolarAngle = framing.minPolarAngle;
   controls.maxPolarAngle = framing.maxPolarAngle;
+}
+
+function applyFogForDistance(scene: { fog: unknown }, distance: number) {
+  if (!(scene.fog instanceof Fog)) return;
+  scene.fog.near = Math.max(12, distance + 6.5);
+  scene.fog.far = distance + 28;
 }
 
 /**
@@ -81,6 +87,7 @@ export function IslandCameraRig({
           activeCamera.fov = framing.fov;
           activeCamera.updateProjectionMatrix();
         }
+        applyFogForDistance(get().scene, framing.distance);
         controls.update();
         transitionActiveRef.current = false;
       } else {
@@ -178,40 +185,45 @@ export function IslandCameraRig({
     triggerFitRef.current(w, h, false);
   }, [resetSignal, size.width, size.height]);
 
-  // Smoothly interpolate camera position, target, and FOV during fit/reset transitions.
+  // Smoothly interpolate camera position, target, and FOV during fit/reset transitions,
+  // and keep linear fog depth aligned with the active camera distance.
   useFrame((state, rawDelta) => {
-    if (!transitionActiveRef.current) return;
     const controls = controlsRef.current;
     if (!controls) return;
 
     const cam = state.camera;
-    const alpha = 1 - Math.exp(-Math.min(rawDelta, 0.05) * 7.5);
-    cam.position.lerp(goalPosRef.current, alpha);
-    controls.target.lerp(goalTargetRef.current, alpha);
 
-    let fovDone = true;
-    if (cam instanceof PerspectiveCamera) {
-      const fovDiff = goalFovRef.current - cam.fov;
-      if (Math.abs(fovDiff) > 0.05) {
-        cam.fov += fovDiff * alpha;
-        cam.updateProjectionMatrix();
-        fovDone = false;
-      } else if (cam.fov !== goalFovRef.current) {
-        cam.fov = goalFovRef.current;
-        cam.updateProjectionMatrix();
+    if (transitionActiveRef.current) {
+      const alpha = 1 - Math.exp(-Math.min(rawDelta, 0.05) * 7.5);
+      cam.position.lerp(goalPosRef.current, alpha);
+      controls.target.lerp(goalTargetRef.current, alpha);
+
+      let fovDone = true;
+      if (cam instanceof PerspectiveCamera) {
+        const fovDiff = goalFovRef.current - cam.fov;
+        if (Math.abs(fovDiff) > 0.05) {
+          cam.fov += fovDiff * alpha;
+          cam.updateProjectionMatrix();
+          fovDone = false;
+        } else if (cam.fov !== goalFovRef.current) {
+          cam.fov = goalFovRef.current;
+          cam.updateProjectionMatrix();
+        }
       }
+
+      const posDone = cam.position.distanceTo(goalPosRef.current) < 0.05;
+      const tgtDone = controls.target.distanceTo(goalTargetRef.current) < 0.03;
+
+      if (posDone && tgtDone && fovDone) {
+        cam.position.copy(goalPosRef.current);
+        controls.target.copy(goalTargetRef.current);
+        transitionActiveRef.current = false;
+      }
+
+      controls.update();
     }
 
-    const posDone = cam.position.distanceTo(goalPosRef.current) < 0.05;
-    const tgtDone = controls.target.distanceTo(goalTargetRef.current) < 0.03;
-
-    if (posDone && tgtDone && fovDone) {
-      cam.position.copy(goalPosRef.current);
-      controls.target.copy(goalTargetRef.current);
-      transitionActiveRef.current = false;
-    }
-
-    controls.update();
+    applyFogForDistance(state.scene, cam.position.distanceTo(controls.target));
   });
 
   return (

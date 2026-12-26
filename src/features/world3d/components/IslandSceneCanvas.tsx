@@ -49,9 +49,9 @@ export default function IslandSceneCanvas({
         });
       }}
     >
-      {/* Warm sunlit sky & horizon mist */}
+      {/* Warm sunlit sky & horizon mist (distances synced dynamically to camera) */}
       <color attach="background" args={["#c7e9fa"]} />
-      <fog attach="fog" args={["#e6f4fb", 19, 44]} />
+      <fog attach="fog" args={["#d9f0fa", 24, 46]} />
 
       {/* Warm balanced 2-light setup (no heavy real-time shadow maps) */}
       <hemisphereLight args={["#fff8ec", "#7db874", 1.38]} />
