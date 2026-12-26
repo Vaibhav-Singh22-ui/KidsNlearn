@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="36" fill="#fff8ec"/>
+  <g transform="translate(32 62)">
+    <path d="M62 24 L82 10 L82 38 Z" fill="#f5a623" stroke="#6e4108" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="24" rx="28" ry="18" fill="#1e8fa8" stroke="#124a59" stroke-width="3.5"/>
+    <circle cx="24" cy="21" r="3.5" fill="#fff"/>
+    <circle cx="23" cy="21" r="1.8" fill="#1f2930"/>
+  </g>
+  <g transform="translate(106 112)">
+    <path d="M62 24 L82 10 L82 38 Z" fill="#fb4616" stroke="#7a260c" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="24" rx="28" ry="18" fill="#f5a623" stroke="#7a4c09" stroke-width="3.5"/>
+    <circle cx="24" cy="21" r="3.5" fill="#fff"/>
+    <circle cx="23" cy="21" r="1.8" fill="#1f2930"/>
+  </g>
+  <g transform="translate(38 156)">
+    <path d="M62 24 L82 10 L82 38 Z" fill="#f5a623" stroke="#6e4108" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="38" cy="24" rx="28" ry="18" fill="#4fa65c" stroke="#24572c" stroke-width="3.5"/>
+    <circle cx="24" cy="21" r="3.5" fill="#fff"/>
+    <circle cx="23" cy="21" r="1.8" fill="#1f2930"/>
+  </g>
+  <circle cx="192" cy="48" r="24" fill="#dff2f7" stroke="#1e8fa8" stroke-width="4"/>
+  <text x="192" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#2b2118">3</text>
+</svg>

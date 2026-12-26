@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <linearGradient id="hullGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#d48952"/>
+      <stop offset="100%" stop-color="#9e5627"/>
+    </linearGradient>
+    <linearGradient id="sailMain" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#48b3c9"/>
+      <stop offset="100%" stop-color="#1e8fa8"/>
+    </linearGradient>
+    <linearGradient id="sailSmall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4d4"/>
+      <stop offset="100%" stop-color="#f7c873"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="36" fill="#fff8ec"/>
+  <path d="M32 186 C56 172, 82 172, 106 186 C130 200, 156 200, 180 186 C192 179, 200 179, 210 184" fill="none" stroke="#9ad5e6" stroke-width="14" stroke-linecap="round"/>
+  <path d="M44 198 C66 188, 92 188, 118 198 C144 208, 170 206, 198 194" fill="none" stroke="#1e8fa8" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+  <line x1="118" y1="36" x2="118" y2="148" stroke="#6c3c1b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M122 44 C156 64, 174 96, 178 134 L122 134 Z" fill="url(#sailMain)" stroke="#164e5c" stroke-width="4.5" stroke-linejoin="round"/>
+  <path d="M112 62 C88 80, 74 106, 70 134 L112 134 Z" fill="url(#sailSmall)" stroke="#6c3c1b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M118 36 L142 44 L118 52 Z" fill="#fb4616" stroke="#8a260a" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M42 142 L198 142 L180 178 C176 185, 168 188, 156 188 L84 188 C72 188, 64 185, 60 178 Z" fill="url(#hullGrad)" stroke="#5a3319" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M54 156 L186 156" stroke="#ffe7c2" stroke-width="5" stroke-linecap="round" opacity="0.75"/>
+</svg>

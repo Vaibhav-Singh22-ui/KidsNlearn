@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <rect width="240" height="240" rx="36" fill="#fff8ec"/>
+  <path d="M26 178 C66 164, 108 164, 148 178 C176 188, 198 186, 214 178" fill="none" stroke="#9ad5e6" stroke-width="12" stroke-linecap="round"/>
+  <g transform="translate(36 86)">
+    <path d="M34 8 L34 62" stroke="#6c3c1b" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M36 12 L62 56 L36 56 Z" fill="#1e8fa8" stroke="#134e5c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M6 62 L68 62 L58 80 L16 80 Z" fill="#c7783e" stroke="#5a3319" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(124 86)">
+    <path d="M34 8 L34 62" stroke="#6c3c1b" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M36 12 L62 56 L36 56 Z" fill="#f5a623" stroke="#7a4c09" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M6 62 L68 62 L58 80 L16 80 Z" fill="#c7783e" stroke="#5a3319" stroke-width="3.5" stroke-linejoin="round"/>
+  </g>
+  <circle cx="192" cy="48" r="24" fill="#dff2f7" stroke="#1e8fa8" stroke-width="4"/>
+  <text x="192" y="57" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="800" fill="#2b2118">2</text>
+</svg>

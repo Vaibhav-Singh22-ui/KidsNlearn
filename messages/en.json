@@ -1,0 +1,433 @@
+{
+  "metadata": {
+    "title": "KidsNLearn — Sunny Island Learning Adventure",
+    "description": "A playful, safe, mobile-first storybook learning adventure for children aged 4 to 8, with parent and guardian supervision."
+  },
+  "common": {
+    "appName": "KidsNLearn",
+    "betaTag": "MVP Preview",
+    "skipToMain": "Skip to main content",
+    "backToHome": "Back to Home",
+    "backToWorld": "Back to Island",
+    "close": "Close",
+    "comingSoon": "Coming Soon",
+    "locked": "Later",
+    "listen": "Listen",
+    "stopAudio": "Stop Sound",
+    "soundOn": "Sound On",
+    "soundOff": "Sound Off",
+    "audioUnavailable": "Read-aloud voice is not available on this browser, so enjoy reading together.",
+    "next": "Next",
+    "previous": "Back",
+    "replay": "Play Again"
+  },
+  "nav": {
+    "primaryLabel": "Main navigation",
+    "home": "Home",
+    "world": "Island",
+    "activity": "Play",
+    "stories": "Stories",
+    "about": "How to Play",
+    "parents": "Parents",
+    "exit": "Exit",
+    "exitAria": "Pause or exit session",
+    "homeAria": "Go to KidsNLearn home"
+  },
+  "language": {
+    "label": "Choose language",
+    "en": "English",
+    "hi": "हिन्दी"
+  },
+  "home": {
+    "eyebrow": "Ages 4–8 · Play & Learn",
+    "title": "Let's explore & learn!",
+    "subtitle": "Calm island adventures in English and Hindi.",
+    "startAdventure": "Play Now",
+    "readStory": "Stories",
+    "parentAccess": "Parent Zone",
+    "howToPlay": "How to Play",
+    "heroAlt": "A cheerful sunny starter island with cozy orange-roofed cottages, blossoms, a sparkling lagoon, and a friendly little orange fox guide waving happily.",
+    "mascotGreetingTitle": "Hello, explorer!",
+    "mascotGreetingText": "Tap Start Adventure to visit our starter island. There is no timer and no rush — play at your own happy pace.",
+    "mascotAlt": "Friendly little orange fox cub wearing a teal bandana waving warmly.",
+    "highlightsTitle": "What awaits on the island",
+    "highlights": {
+      "islandTitle": "Starter Island",
+      "islandText": "Tap friendly spots along the sunny path to explore.",
+      "activityTitle": "Picture & Sound Play",
+      "activityText": "Big tap cards with spoken clues — no typing needed.",
+      "storyTitle": "Cozy Story Corner",
+      "storyText": "Safe, curated picture stories with gentle narration.",
+      "safeTitle": "Parent-Friendly",
+      "safeText": "No ads, no chat, no child data collected."
+    }
+  },
+  "locationPanel": {
+    "startAction": "Explore & Play",
+    "readStory": "Read Story",
+    "keepExploring": "Keep Exploring",
+    "closeAria": "Close location info",
+    "comingSoonNotice": "Opens in a future phase"
+  },
+  "world3d": {
+    "modeLabel": "Choose island view",
+    "view3d": "3D Island",
+    "view2d": "2D Map",
+    "loading": "Loading our sunny island...",
+    "canvasAria": "Interactive 3D starter island with five landmarks and our fox guide",
+    "controlsHint": "Drag gently to turn · Pinch or scroll to zoom · Tap any place to visit",
+    "fallbackNotice": "Showing the 2D illustrated map because 3D is not available on this device.",
+    "openSpot": "Go Here",
+    "enterFullscreen": "Fullscreen",
+    "exitFullscreen": "Exit Fullscreen",
+    "resetCamera": "Fit Island",
+    "resetCameraAria": "Reset camera to fit the whole island"
+  },
+  "world": {
+    "eyebrow": "Starter Island Map",
+    "title": "Pick a spot to explore!",
+    "subtitle": "Our little fox guide is waiting along the sandy path. Tap an open spot to begin.",
+    "mapAlt": "Illustrated aerial map of a small sunny starter island with a golden path connecting an orange-roofed activity cottage, a cozy treehouse story corner, a lagoon dock, and a distant misty hill.",
+    "mascotBubble": "Where should we go?",
+    "mascotGreetingReply": "Hi friend! Tap a game or a shiny object!",
+    "comingSoonBubble": "This hill opens soon! Try another spot.",
+    "tapMascotAria": "Say hello to our fox guide",
+    "mascotAlt": "Friendly little orange fox cub wearing a teal bandana.",
+    "openNow": "Open to Explore",
+    "spots": {
+      "activityTitle": "Discovery Cottage",
+      "activityBadge": "Playable Now",
+      "activityHint": "Match pictures and sounds.",
+      "activityText": "Play our first picture-and-sound matching game.",
+      "activityCta": "Play Activity",
+      "colorTitle": "Color Garden",
+      "colorBadge": "New Game",
+      "colorHint": "Spot bright shapes and colors.",
+      "storyTitle": "Story Treehouse",
+      "storyBadge": "Sample Story",
+      "storyHint": "Read our golden shell tale.",
+      "storyText": "Read and listen to a short sunny island tale.",
+      "storyCta": "Open Stories",
+      "lagoonTitle": "Lagoon Dock",
+      "lagoonBadge": "Counting Game",
+      "lagoonHint": "Count boats, fish and stars.",
+      "lagoonText": "Count together from one to four.",
+      "meadowTitle": "Number Meadow",
+      "meadowText": "Future playful number adventures.",
+      "hillTitle": "Puzzle Hill",
+      "hillHint": "Coming soon!",
+      "hillText": "Future shapes and gentle observation puzzles."
+    },
+    "futureBannerTitle": "Small & polished first",
+    "futureBannerText": "Locked spots are future ideas on our roadmap. The interactive 3D version of this island is planned for a later approved phase.",
+    "learnHow": "How to Play"
+  },
+  "discoveries": {
+    "sectionTitle": "Tap to discover",
+    "foundCount": "{found} of {total} spotted",
+    "wishingWell": {
+      "title": "Wishing Well",
+      "fact": "Splash! Cool water shines below.",
+      "voice": "Splash! Cool water shines inside the well!"
+    },
+    "bluebird": {
+      "title": "Little Bluebird",
+      "fact": "Tweet! Bluebird loves quiet stories.",
+      "voice": "Tweet tweet! The little bluebird loves stories!"
+    },
+    "sailboat": {
+      "title": "Little Sailboat",
+      "fact": "Whoosh! The breeze pushes the sail.",
+      "voice": "Whoosh! The warm breeze pushes the sailboat!"
+    },
+    "butterflies": {
+      "title": "Fluttering Butterflies",
+      "fact": "Look! Bright wings dance on flowers.",
+      "voice": "Look! Bright butterflies are dancing on the flowers!"
+    }
+  },
+  "activities": {
+    "switcherLabel": "Choose a game",
+    "pictureMatch": {
+      "title": "Picture Match",
+      "objective": "Identify familiar island objects by sight and spoken name.",
+      "skill": "Vocabulary & listening"
+    },
+    "colorsShapes": {
+      "title": "Colors & Shapes",
+      "objective": "Recognize basic shapes paired with primary and secondary colors.",
+      "skill": "Color & shape recognition"
+    },
+    "counting": {
+      "title": "Count 1 to 4",
+      "objective": "Count small groups of island objects from one to four.",
+      "skill": "Counting & numbers"
+    }
+  },
+  "colorsShapes": {
+    "items": {
+      "redCircle": {
+        "name": "Red Circle",
+        "alt": "A bright round red-orange circle."
+      },
+      "yellowStar": {
+        "name": "Yellow Star",
+        "alt": "A cheerful golden five-point star."
+      },
+      "blueTriangle": {
+        "name": "Blue Triangle",
+        "alt": "A sky-blue three-sided triangle."
+      },
+      "greenSquare": {
+        "name": "Green Square",
+        "alt": "A rounded meadow-green square."
+      }
+    },
+    "rounds": {
+      "r1": {
+        "prompt": "Find the red circle!",
+        "hint": "It is round like a ball."
+      },
+      "r2": {
+        "prompt": "Find the yellow star!",
+        "hint": "It has five pointy corners."
+      },
+      "r3": {
+        "prompt": "Find the blue triangle!",
+        "hint": "It has three sides like a mountain."
+      },
+      "r4": {
+        "prompt": "Find the green square!",
+        "hint": "It has four equal sides."
+      }
+    }
+  },
+  "counting": {
+    "items": {
+      "one": {
+        "name": "1",
+        "alt": "One red-orange apple with the number 1."
+      },
+      "two": {
+        "name": "2",
+        "alt": "Two little wooden sailboats with the number 2."
+      },
+      "three": {
+        "name": "3",
+        "alt": "Three smiling colorful fish with the number 3."
+      },
+      "four": {
+        "name": "4",
+        "alt": "Four golden stars with the number 4."
+      }
+    },
+    "rounds": {
+      "r1": {
+        "prompt": "Find 2 boats!",
+        "hint": "Count the sailboats: one, two."
+      },
+      "r2": {
+        "prompt": "Find 3 fish!",
+        "hint": "Count the fish: one, two, three."
+      },
+      "r3": {
+        "prompt": "Find 1 apple!",
+        "hint": "Look for just one round fruit."
+      },
+      "r4": {
+        "prompt": "Find 4 stars!",
+        "hint": "Count the stars: one, two, three, four."
+      }
+    }
+  },
+  "activity": {
+    "eyebrow": "Discovery Cottage · Ages 4–8",
+    "title": "Picture Match",
+    "subtitle": "Listen and tap!",
+    "pathLabel": "Journey stop {current} of {total}",
+    "mascotAlt": "Friendly little orange fox cub wearing a teal bandana.",
+    "roundLabel": "Picture {current} of {total}",
+    "listenPrompt": "Listen",
+    "hintButton": "Hint",
+    "tryAgainTitle": "Let's try again!",
+    "tryAgainText": "Take another look.",
+    "tryAgainVoice": "Let's try again!",
+    "correctTitle": "Great job!",
+    "correctText": "You found it!",
+    "correctVoice": "Great job!",
+    "nextRound": "Next Picture",
+    "finishActivity": "See Celebration",
+    "noPressureNote": "No timer · Tap freely",
+    "items": {
+      "apple": {
+        "name": "Apple",
+        "alt": "A shiny red-orange apple with a small green leaf."
+      },
+      "sun": {
+        "name": "Sun",
+        "alt": "A smiling warm golden cartoon sun with soft rounded rays."
+      },
+      "boat": {
+        "name": "Boat",
+        "alt": "A cute little wooden sailboat with a teal and cream sail."
+      },
+      "butterfly": {
+        "name": "Butterfly",
+        "alt": "A cheerful orange and sky-blue storybook butterfly."
+      },
+      "mango": {
+        "name": "Mango",
+        "alt": "A plump sunny yellow-orange ripe mango with a leaf."
+      },
+      "fish": {
+        "name": "Fish",
+        "alt": "A smiling little teal and gold cartoon fish blowing tiny bubbles."
+      }
+    },
+    "rounds": {
+      "round1": {
+        "prompt": "Find the apple!",
+        "hint": "Round fruit with a green leaf."
+      },
+      "round2": {
+        "prompt": "Find the sun!",
+        "hint": "Bright and warm in the sky."
+      },
+      "round3": {
+        "prompt": "Where is the little boat?",
+        "hint": "It floats on the blue water."
+      },
+      "round4": {
+        "prompt": "Find the butterfly!",
+        "hint": "Colorful wings over flowers."
+      }
+    }
+  },
+  "complete": {
+    "eyebrow": "Adventure Complete",
+    "title": "Hooray! Great job!",
+    "subtitle": "You found every island picture!",
+    "imageAlt": "The friendly orange fox guide jumping joyfully with a blue songbird and smiling baby tortoise under floating paper confetti petals and bunting.",
+    "celebrationNote": "Every try helps your mind grow stronger. Take a stretch, share a smile, or play again!",
+    "skillsLabel": "What you practised today",
+    "skills": {
+      "listening": "Listening & observation",
+      "vocabulary": "Picture vocabulary",
+      "attention": "Calm turn-taking"
+    },
+    "replay": "Play Again",
+    "returnWorld": "Back to Island",
+    "visitStories": "Visit Story Corner"
+  },
+  "stories": {
+    "eyebrow": "Curated Story Corner",
+    "title": "Cozy Island Tales",
+    "subtitle": "Safe, quiet picture stories made for reading together. No external videos, no autoplay, no endless feeds.",
+    "coverAlt": "Our orange fox guide, a little blue bird, and a smiling baby tortoise reading a colorful picture book under a sunlit flowering tree with warm lanterns.",
+    "featuredTag": "Sample Story",
+    "featuredTitle": "The Golden Star Shell",
+    "featuredMeta": "3 short pages · Ages 4–8 · Read together",
+    "readNow": "Read This Story",
+    "closeStory": "Back to Stories",
+    "pageCounter": "Page {current} of {total}",
+    "endTitle": "The End — Sweet Job Reading!",
+    "endText": "Ask your child: Who helped the little fox guide along the path?",
+    "readAgain": "Read Again",
+    "playActivity": "Try the Picture Game",
+    "safetyNote": "All stories here are curated directly inside KidsNLearn. There are no YouTube links, autoplay videos, or external recommendations.",
+    "upcomingTitle": "More curated tales planned later",
+    "upcomingItems": {
+      "one": "Rainy Day Songbirds",
+      "two": "Counting Clouds at Dawn",
+      "three": "The Kind Little Tortoise"
+    },
+    "pages": {
+      "p1": {
+        "title": "A Sparkling Morning Find",
+        "text": "Early one sunny morning, our little fox guide walked down the soft beach. Near the gentle waves lay a tiny golden star shell glowing in the warm sand. Who could have lost it?",
+        "alt": "The orange fox guide crouching happily on a sunny beach discovering a tiny glowing golden star shell near calm turquoise waves."
+      },
+      "p2": {
+        "title": "Friends Under the Lantern Tree",
+        "text": "Under the glowing lantern tree, a smiling tortoise and a bright blue songbird stopped to help. Together they opened their picture map to find the calm sunset lagoon.",
+        "alt": "The orange fox guide, a sky-blue songbird, and a smiling baby tortoise looking together at an open picture map under glowing hanging lanterns."
+      },
+      "p3": {
+        "title": "Home by the Sunset Lagoon",
+        "text": "As the sky turned warm peach and gold, the three friends placed the star shell safely inside a cozy seashell nest beside the lagoon. Tiny fireflies twinkled as everyone smiled.",
+        "alt": "At a peaceful peach-and-gold sunset beside the calm lagoon, the orange fox guide, baby tortoise, and blue songbird admire the glowing star shell nestled safely with tiny fireflies."
+      }
+    }
+  },
+  "parent": {
+    "eyebrow": "Parent & Guardian Zone",
+    "title": "Safe Play, Clear Learning",
+    "description": "A calm space for parents and guardians to review what children practise, how the prototype behaves, and how to supervise or exit.",
+    "imageAlt": "A parent and young child sitting comfortably together on a sunlit sofa sharing a tablet in a cozy reading room with plants and books.",
+    "backToKids": "Return to Kids View",
+    "learningTitle": "About the first learning activity",
+    "learningCards": {
+      "ageTitle": "Intended age band",
+      "ageText": "Children aged 4 to 8, including pre-readers who rely on pictures and spoken clues.",
+      "skillsTitle": "Skills practised",
+      "skillsText": "Visual recognition, listening comprehension, and English/Hindi vocabulary matching.",
+      "feedbackTitle": "Gentle response style",
+      "feedbackText": "No countdown timers, no red error buzzers, and unlimited calm retries without shame."
+    },
+    "safetyTitle": "Privacy & safety posture",
+    "safetyItems": {
+      "noDataTitle": "Zero personal data collected",
+      "noDataText": "No child accounts, real names, photos, location, camera, microphone, or voice recording.",
+      "noAdsTitle": "No ads or public social features",
+      "noAdsText": "No behavioral advertising, public chat, leaderboards, or external recommendation feeds.",
+      "noVideosTitle": "No unrestricted video browsing",
+      "noVideosText": "Story Corner contains only curated in-app picture stories — no YouTube embeds or autoplay.",
+      "noStorageTitle": "No backend or progress database yet",
+      "noStorageText": "This MVP runs entirely with local static content in your browser. Nothing is saved or sent to a server."
+    },
+    "guideTitle": "Supervision & session exit",
+    "guideText": "Sit with younger children to read aloud or switch between English and Hindi. Tap the Exit button in the top bar at any time to show a calm end-of-session reminder before closing the tab.",
+    "audioTip": "Note: The Listen button uses your device browser's built-in speech voices when available. Availability of Hindi voices varies by phone and browser.",
+    "aboutLink": "Read How to Play Guide"
+  },
+  "about": {
+    "eyebrow": "How to Play",
+    "title": "Welcome to KidsNLearn",
+    "subtitle": "KidsNLearn turns gentle early learning into a warm, illustrated storybook adventure built for Android phones, tablets, and desktops.",
+    "imageAlt": "The orange fox guide looking playfully through a wooden magnifying glass at flowers along a sunny garden path beside a singing blue bird and butterflies.",
+    "stepsTitle": "Three simple steps",
+    "steps": {
+      "oneTitle": "1. Open the Island",
+      "oneText": "Tap Play Now to explore the sunny island map.",
+      "twoTitle": "2. Listen & Tap",
+      "twoText": "Tap Listen, then tap the matching picture.",
+      "threeTitle": "3. Read & Pause",
+      "threeText": "Enjoy stories and tap Exit for breaks."
+    },
+    "parentGuidanceTitle": "Tips for parents & guardians",
+    "parentGuidance": {
+      "one": "Switch between English and हिन्दी anytime from the top bar without leaving the current page.",
+      "two": "Keep sessions short and cheerful — finish a story or one 4-picture round and celebrate together.",
+      "three": "Use the Exit button when it is time to take a screen break."
+    },
+    "designNoteTitle": "Current phase note",
+    "designNoteText": "This version is our illustrated Phase 3 UI/UX MVP preview with local sample content. Interactive 3D island exploration is planned for a future separately approved phase.",
+    "ctaStart": "Start Adventure",
+    "ctaParent": "Open Parent Zone"
+  },
+  "exitDialog": {
+    "title": "Time for a gentle pause?",
+    "description": "You did a great job exploring today! You can close this tab anytime. Please check in with a parent or guardian when you finish.",
+    "mascotAlt": "Friendly little orange fox cub wearing a teal bandana waving warmly.",
+    "stayButton": "Stay & Play",
+    "parentButton": "Parent Zone",
+    "doneHint": "Nothing is saved or tracked in this preview, so closing is always safe."
+  },
+  "footer": {
+    "tagline": "KidsNLearn · Safe, ad-free early learning adventure preview",
+    "worldLink": "Island",
+    "storiesLink": "Stories",
+    "aboutLink": "How to Play",
+    "parentLink": "Parent Zone"
+  }
+}

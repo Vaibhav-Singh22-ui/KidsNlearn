@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+@theme {
+  /* Warm sunny storybook palette — orange accent (#FB4616) balanced with sky, cream & marigold */
+  --color-cream: #fff8ec;
+  --color-cream-deep: #ffefd6;
+  --color-surface: #ffffff;
+  --color-surface-sun: #fff3d6;
+  --color-surface-sky: #eaf6fc;
+  --color-surface-peach: #ffe9df;
+  --color-surface-rose: #fdebf0;
+  --color-surface-meadow: #ebf6ec;
+
+  --color-border-warm: #f1dec3;
+  --color-border-sky: #c4e3f2;
+  --color-border-parent: #d8cfc3;
+
+  --color-ink: #2b2118;
+  --color-ink-muted: #665548;
+
+  /* Primary playful accent (requested warm orange) */
+  --color-adventure: #fb4616;
+  --color-adventure-hover: #e03a0e;
+  --color-adventure-lip: #b82c07;
+  --color-adventure-soft: #ffe8e0;
+
+  /* Balanced natural companions */
+  --color-marigold: #f5a623;
+  --color-marigold-deep: #9c5b00;
+  --color-marigold-lip: #c77d0b;
+  --color-sky: #1e8fa8;
+  --color-sky-hover: #17758a;
+  --color-sky-lip: #125c6d;
+  --color-sky-soft: #dff2f7;
+  --color-meadow: #3f8f4e;
+  --color-meadow-lip: #2b6636;
+  --color-meadow-soft: #e2f3e5;
+  --color-berry: #d94a6b;
+  --color-berry-soft: #fde8ee;
+
+  /* Distinct calm Parent Zone palette */
+  --color-parent-bg: #f5f1eb;
+  --color-parent-card: #ffffff;
+  --color-parent-ink: #2e2620;
+  --color-parent-muted: #5c5047;
+  --color-parent-accent: #1d5d6b;
+
+  /* Playful rounded typography with strong Devanagari support (offline-safe) */
+  --font-display: ui-rounded, "Hiragino Maru Gothic ProN", "Quicksand",
+    "Segoe UI", "Noto Sans Devanagari", "Nirmala UI", system-ui, sans-serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto,
+    "Noto Sans Devanagari", "Nirmala UI", "Kohinoor Devanagari", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+}
+
+/* Tactile storybook button styles */
+.btn-tactile-orange {
+  background-color: var(--color-adventure);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-adventure-lip);
+  transition: transform 140ms ease, box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+.btn-tactile-orange:hover {
+  background-color: var(--color-adventure-hover);
+}
+.btn-tactile-orange:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-adventure-lip);
+}
+
+.btn-tactile-sky {
+  background-color: var(--color-sky);
+  color: #ffffff;
+  box-shadow: 0 4px 0 var(--color-sky-lip);
+  transition: transform 140ms ease, box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+.btn-tactile-sky:hover {
+  background-color: var(--color-sky-hover);
+}
+.btn-tactile-sky:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-sky-lip);
+}
+
+.btn-tactile-cream {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border: 2px solid var(--color-border-warm);
+  box-shadow: 0 4px 0 var(--color-border-warm);
+  transition: transform 140ms ease, box-shadow 140ms ease,
+    background-color 140ms ease;
+}
+.btn-tactile-cream:hover {
+  background-color: var(--color-surface-sun);
+}
+.btn-tactile-cream:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-border-warm);
+}
+
+.btn-tactile-marigold {
+  background-color: var(--color-marigold);
+  color: var(--color-ink);
+  box-shadow: 0 4px 0 var(--color-marigold-lip);
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+.btn-tactile-marigold:hover {
+  filter: brightness(1.04);
+}
+.btn-tactile-marigold:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--color-marigold-lip);
+}
+
+/* Gentle floating motion for mascot / storybook accents */
+@keyframes gentle-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-gentle-float {
+  animation: gentle-float 4.2s ease-in-out infinite;
+}
+
+/* Expressive mascot interaction states (lightweight transform-only CSS) */
+@keyframes mascot-speak {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.045) translateY(-3px);
+  }
+}
+
+.animate-mascot-speak {
+  animation: mascot-speak 0.85s ease-in-out infinite;
+}
+
+@keyframes mascot-listen {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-mascot-listen {
+  animation: mascot-listen 2.6s ease-in-out infinite;
+}
+
+@keyframes mascot-hop {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  30% {
+    transform: translateY(-14px) scale(1.06);
+  }
+  55% {
+    transform: translateY(0) scale(0.97);
+  }
+  75% {
+    transform: translateY(-6px) scale(1.03);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-mascot-hop {
+  animation: mascot-hop 0.72s ease-out both;
+}
+
+@keyframes mascot-sway {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-4px) rotate(-2.5deg);
+  }
+  75% {
+    transform: translateX(4px) rotate(2.5deg);
+  }
+}
+
+.animate-mascot-sway {
+  animation: mascot-sway 0.65s ease-in-out;
+}
+
+@keyframes mascot-celebrate {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-8px) rotate(-3deg) scale(1.04);
+  }
+  75% {
+    transform: translateY(-8px) rotate(3deg) scale(1.04);
+  }
+}
+
+.animate-mascot-celebrate {
+  animation: mascot-celebrate 1.4s ease-in-out infinite;
+}
+
+@keyframes gentle-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-gentle-nudge {
+  animation: gentle-nudge 380ms ease-in-out;
+}
+
+@keyframes sound-bar {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-sound-bar {
+  animation: sound-bar 0.7s ease-in-out infinite;
+}
+
+@keyframes twinkle-star {
+  0%,
+  100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.15) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+.animate-twinkle-star {
+  animation: twinkle-star 1.2s ease-in-out infinite;
+}
+
+/* Subtle pop-in for feedback banners */
+@keyframes soft-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-soft-pop {
+  animation: soft-pop 240ms ease-out forwards;
+}
+
+/* Respect subtle storybook sky backdrop without garish gradients */
+.storybook-sky-bg {
+  background-color: var(--color-cream);
+  background-image: radial-gradient(
+      circle at 12% 8%,
+      rgba(203, 234, 249, 0.55) 0%,
+      rgba(203, 234, 249, 0) 42%
+    ),
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(255, 235, 194, 0.65) 0%,
+      rgba(255, 235, 194, 0) 38%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-gentle-float,
+  .animate-mascot-speak,
+  .animate-mascot-listen,
+  .animate-mascot-hop,
+  .animate-mascot-sway,
+  .animate-mascot-celebrate,
+  .animate-gentle-nudge,
+  .animate-sound-bar,
+  .animate-twinkle-star,
+  .animate-soft-pop {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
