@@ -30,8 +30,8 @@ export function getTerrainHeight(x: number, z: number): number {
   const coveDip = Math.max(0, 1 - coveDist / 2.95);
   const coveFactor = coveDip * coveDip * (3 - 2 * coveDip);
 
-  // Main island radial profile (smooth drop from plateau through sandy beach into sea)
-  const t = Math.max(0, Math.min(1, (effR - 4.2) / 3.4));
+  // Main island radial profile (expanded ~15% in Phase 5.2C.5 while keeping cove anchored)
+  const t = Math.max(0, Math.min(1, (effR - 4.65) / 3.55));
   const smoothDrop = t * t * (3 - 2 * t);
   let h = 0.58 * (1 - smoothDrop) - 0.55 * smoothDrop;
 

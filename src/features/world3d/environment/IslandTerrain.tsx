@@ -10,6 +10,11 @@ import {
   type Mesh,
 } from "three";
 import { getTerrainHeight, WATER_LEVEL } from "@/data/worldLayout3d";
+import { PuzzleHillBridge3D } from "./PuzzleHillBridge3D";
+
+// Rollback switch for legacy scattered stones and floating wooden footbridge.
+const SHOW_LEGACY_PATH_STONES = false;
+const USE_GROUNDED_PUZZLE_BRIDGE = true;
 
 const PATH_STONES: [number, number][] = [
   [-2.1, 1.9],
@@ -46,8 +51,8 @@ const DISTANT_ISLETS: { pos: [number, number, number]; scale: number }[] = [
  * transitioning naturally from warm underwater sand -> cream beach -> sunlit meadow -> hills.
  */
 function buildIslandGeometry(): BufferGeometry {
-  const size = 18.4;
-  const segments = 46;
+  const size = 20.6;
+  const segments = 52;
   const geo = new BufferGeometry();
   const vertsPerSide = segments + 1;
   const positions = new Float32Array(vertsPerSide * vertsPerSide * 3);
@@ -74,17 +79,17 @@ function buildIslandGeometry(): BufferGeometry {
 
       if (y < -0.14) {
         tmpColor.copy(colorSandDeep);
-      } else if (y < 0.24) {
-        const k = Math.max(0, Math.min(1, (y + 0.14) / 0.38));
+      } else if (y < 0.1) {
+        const k = Math.max(0, Math.min(1, (y + 0.14) / 0.24));
         tmpColor.copy(colorSandDeep).lerp(colorBeach, k);
-      } else if (y < 0.42) {
-        const k = Math.max(0, Math.min(1, (y - 0.24) / 0.18));
+      } else if (y < 0.26) {
+        const k = Math.max(0, Math.min(1, (y - 0.1) / 0.16));
         tmpColor.copy(colorBeach).lerp(colorGrassLow, k);
-      } else if (y < 0.95) {
-        const k = Math.max(0, Math.min(1, (y - 0.42) / 0.53));
+      } else if (y < 0.92) {
+        const k = Math.max(0, Math.min(1, (y - 0.26) / 0.66));
         tmpColor.copy(colorGrassLow).lerp(colorGrassHigh, k);
       } else {
-        const k = Math.max(0, Math.min(1, (y - 0.95) / 0.6));
+        const k = Math.max(0, Math.min(1, (y - 0.92) / 0.6));
         tmpColor.copy(colorGrassHigh).lerp(colorHillTop, k);
       }
 
@@ -153,7 +158,7 @@ export function IslandTerrain({ reducedMotion }: { reducedMotion: boolean }) {
 
       {/* Sunlit shallow turquoise lagoon surface */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.2, WATER_LEVEL, 0.2]}>
-        <circleGeometry args={[10.5, 32]} />
+        <circleGeometry args={[11.4, 32]} />
         <meshStandardMaterial
           color="#5ec4d9"
           roughness={0.36}
@@ -168,7 +173,7 @@ export function IslandTerrain({ reducedMotion }: { reducedMotion: boolean }) {
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0.1, WATER_LEVEL + 0.015, 0.1]}
       >
-        <ringGeometry args={[6.9, 7.65, 32]} />
+        <ringGeometry args={[7.55, 8.3, 32]} />
         <meshBasicMaterial color="#e0f6fc" transparent opacity={0.48} />
       </mesh>
 
@@ -200,50 +205,54 @@ export function IslandTerrain({ reducedMotion }: { reducedMotion: boolean }) {
         </group>
       ))}
 
-      {/* Winding golden-sand stepping stones following exact ground contour */}
-      {PATH_STONES.map(([x, z], idx) => (
-        <mesh
-          key={idx}
-          position={[x, getTerrainHeight(x, z) + 0.03, z]}
-          rotation={[-Math.PI / 2, 0, idx * 0.55]}
-        >
-          <cylinderGeometry args={[0.38, 0.42, 0.05, 7]} />
-          <meshStandardMaterial color="#f2cf9a" flatShading roughness={0.94} />
-        </mesh>
-      ))}
+      {/* Legacy stepping stones (hidden when IslandPaths3D is active; retained for rollback) */}
+      {SHOW_LEGACY_PATH_STONES
+        ? PATH_STONES.map(([x, z], idx) => (
+            <mesh
+              key={idx}
+              position={[x, getTerrainHeight(x, z) + 0.03, z]}
+              rotation={[-Math.PI / 2, 0, idx * 0.55]}
+            >
+              <cylinderGeometry args={[0.38, 0.42, 0.05, 7]} />
+              <meshStandardMaterial color="#f2cf9a" flatShading roughness={0.94} />
+            </mesh>
+          ))
+        : null}
 
-      {/* Arched wooden footbridge connecting main meadow to elevated Puzzle Hill */}
-      <group
-        position={[2.45, getTerrainHeight(2.45, -2.05) + 0.22, -2.05]}
-        rotation={[0.3, -0.68, 0]}
-      >
-        {/* Plank deck */}
-        <mesh>
-          <boxGeometry args={[1.05, 0.12, 1.95]} />
-          <meshStandardMaterial color="#bf814c" flatShading roughness={0.88} />
-        </mesh>
-        {/* Left & right railings */}
-        <mesh position={[-0.48, 0.26, 0]}>
-          <boxGeometry args={[0.08, 0.09, 1.95]} />
-          <meshStandardMaterial color="#8c542c" flatShading roughness={0.9} />
-        </mesh>
-        <mesh position={[0.48, 0.26, 0]}>
-          <boxGeometry args={[0.08, 0.09, 1.95]} />
-          <meshStandardMaterial color="#8c542c" flatShading roughness={0.9} />
-        </mesh>
-        {[-0.8, 0, 0.8].map((pz) => (
-          <group key={pz}>
-            <mesh position={[-0.48, 0.14, pz]}>
-              <boxGeometry args={[0.09, 0.3, 0.09]} />
-              <meshStandardMaterial color="#7a4824" flatShading />
-            </mesh>
-            <mesh position={[0.48, 0.14, pz]}>
-              <boxGeometry args={[0.09, 0.3, 0.09]} />
-              <meshStandardMaterial color="#7a4824" flatShading />
-            </mesh>
-          </group>
-        ))}
-      </group>
+      {/* Grounded storybook stone-and-timber crossing up Puzzle Hill (old bridge retained as rollback) */}
+      {USE_GROUNDED_PUZZLE_BRIDGE ? (
+        <PuzzleHillBridge3D />
+      ) : (
+        <group
+          position={[2.45, getTerrainHeight(2.45, -2.05) + 0.22, -2.05]}
+          rotation={[0.3, -0.68, 0]}
+        >
+          <mesh>
+            <boxGeometry args={[1.05, 0.12, 1.95]} />
+            <meshStandardMaterial color="#bf814c" flatShading roughness={0.88} />
+          </mesh>
+          <mesh position={[-0.48, 0.26, 0]}>
+            <boxGeometry args={[0.08, 0.09, 1.95]} />
+            <meshStandardMaterial color="#8c542c" flatShading roughness={0.9} />
+          </mesh>
+          <mesh position={[0.48, 0.26, 0]}>
+            <boxGeometry args={[0.08, 0.09, 1.95]} />
+            <meshStandardMaterial color="#8c542c" flatShading roughness={0.9} />
+          </mesh>
+          {[-0.8, 0, 0.8].map((pz) => (
+            <group key={pz}>
+              <mesh position={[-0.48, 0.14, pz]}>
+                <boxGeometry args={[0.09, 0.3, 0.09]} />
+                <meshStandardMaterial color="#7a4824" flatShading />
+              </mesh>
+              <mesh position={[0.48, 0.14, pz]}>
+                <boxGeometry args={[0.09, 0.3, 0.09]} />
+                <meshStandardMaterial color="#7a4824" flatShading />
+              </mesh>
+            </group>
+          ))}
+        </group>
+      )}
 
       {/* Fluffy drifting low-poly clouds */}
       <group ref={cloudGroupRef}>

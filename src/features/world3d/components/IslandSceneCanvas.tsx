@@ -6,6 +6,14 @@ import type { WorldRendererProps } from "@/features/world/WorldRenderer";
 import { IslandCameraRig } from "./IslandCameraRig";
 import { IslandTerrain } from "../environment/IslandTerrain";
 import { IslandProps } from "../environment/IslandProps";
+import { StorybookVegetation } from "../environment/StorybookVegetation";
+import { IslandPaths3D } from "../environment/IslandPaths3D";
+import { IslandDressing3D } from "../environment/IslandDressing3D";
+
+// Clean 1-line rollback switches to revert vegetation, paths, or dressing if ever needed.
+const USE_STORYBOOK_VEGETATION = true;
+const USE_PATH_NETWORK = true;
+const USE_ISLAND_DRESSING = true;
 import { IslandLandmarks } from "../environment/IslandLandmarks";
 import { FoxMascot3D } from "../characters/FoxMascot3D";
 
@@ -58,7 +66,9 @@ export default function IslandSceneCanvas({
       <directionalLight position={[9, 15, 8]} intensity={1.2} color="#fff1d2" />
 
       <IslandTerrain reducedMotion={reducedMotion} />
-      <IslandProps />
+      {USE_PATH_NETWORK ? <IslandPaths3D /> : null}
+      {USE_ISLAND_DRESSING ? <IslandDressing3D /> : null}
+      {USE_STORYBOOK_VEGETATION ? <StorybookVegetation /> : <IslandProps />}
       <IslandLandmarks
         locations={locations}
         objects={objects}

@@ -38,10 +38,10 @@ export const ISLAND_FIT_POINTS: { name: string; pos: Vec3Tuple }[] = [
   { name: "puzzle-hill-top", pos: [3.7, 2.75, -3.15] },
   { name: "wishing-well", pos: [-1.65, 1.45, 2.65] },
   { name: "fox-home", pos: [-0.45, 1.85, 1.25] },
-  { name: "west-shore", pos: [-6.05, 0.0, 0.0] },
-  { name: "east-shore", pos: [6.55, 0.0, 0.0] },
-  { name: "north-shore", pos: [0.0, 0.0, -5.5] },
-  { name: "south-shore", pos: [0.0, 0.0, 5.15] },
+  { name: "west-shore", pos: [-6.65, 0.0, 0.0] },
+  { name: "east-shore", pos: [6.85, 0.0, 0.0] },
+  { name: "north-shore", pos: [0.0, 0.0, -6.05] },
+  { name: "south-shore", pos: [0.0, 0.0, 5.75] },
 ];
 
 // Visual focal center balancing west shore/cottage with east dock/sailboat
@@ -64,14 +64,18 @@ export function computeIslandCameraFraming(
   let maxNdcX = 0.88;
   let maxNdcY = 0.8;
 
+  let target: Vec3Tuple = VISUAL_TARGET;
+
   if (aspect < 0.72) {
-    // Mobile portrait: slightly wider FOV + modestly elevated diorama angle
-    // so the complete island fits comfortably with landmarks large and tappable.
-    fov = 52;
+    // Mobile portrait: slightly wider FOV + slightly elevated diorama angle so the
+    // full island fills portrait width comfortably while foreground trees stay low
+    // and all five locations remain visible and tappable.
+    fov = 54;
     azimuth = 0.07;
-    polar = 0.85;
-    maxNdcX = 0.9;
-    maxNdcY = 0.76;
+    polar = 0.82;
+    maxNdcX = 0.93;
+    maxNdcY = 0.8;
+    target = [0.22, 0.85, -0.08];
   } else if (aspect < 1.1) {
     // Tablet portrait / near-square
     fov = 44;
@@ -113,9 +117,9 @@ export function computeIslandCameraFraming(
   let requiredDist = 11.0;
 
   for (const { pos } of ISLAND_FIT_POINTS) {
-    const px = pos[0] - VISUAL_TARGET[0];
-    const py = pos[1] - VISUAL_TARGET[1];
-    const pz = pos[2] - VISUAL_TARGET[2];
+    const px = pos[0] - target[0];
+    const py = pos[1] - target[1];
+    const pz = pos[2] - target[2];
 
     const camRight = Math.abs(px * rX + pz * rZ);
     const camUp = Math.abs(px * upX + py * upY + pz * upZ);
@@ -129,9 +133,9 @@ export function computeIslandCameraFraming(
   const distance = Math.max(11.5, Math.min(36, requiredDist));
 
   const position: Vec3Tuple = [
-    VISUAL_TARGET[0] + dirX * distance,
-    VISUAL_TARGET[1] + dirY * distance,
-    VISUAL_TARGET[2] + dirZ * distance,
+    target[0] + dirX * distance,
+    target[1] + dirY * distance,
+    target[2] + dirZ * distance,
   ];
 
   // Keep OrbitControls distance limits consistent with the adaptive camera
@@ -140,7 +144,7 @@ export function computeIslandCameraFraming(
 
   return {
     fov,
-    target: [...VISUAL_TARGET] as Vec3Tuple,
+    target: [...target] as Vec3Tuple,
     position,
     distance,
     minDistance,
